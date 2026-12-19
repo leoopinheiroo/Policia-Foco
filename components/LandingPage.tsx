@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CheckCircle2, XCircle, ArrowRight, Star, MessageSquare, Zap, BookOpen, BarChart3, Target, ShieldCheck, Clock, BrainCircuit, Users, Award, ChevronRight, Hash, Database } from 'lucide-react';
+import { CheckCircle2, XCircle, ArrowRight, MessageSquare, Zap, BookOpen, BarChart3, Target, ShieldCheck, Clock, BrainCircuit, Users, Award, ChevronRight, Hash, Database } from 'lucide-react';
 import { SUBJECTS } from '../constants';
 
 interface LandingProps {
@@ -40,11 +40,6 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
 
   return (
     <div className="min-h-screen bg-slate-950 text-white font-sans selection:bg-green-500 selection:text-slate-900 scroll-smooth">
-      {/* URGENCY TOP BAR */}
-      <div className="bg-orange-600 text-white py-2 px-6 text-center text-[10px] font-black uppercase tracking-[0.2em] relative z-[60]">
-         🔥 Oferta de Lançamento: Desconto de 50% encerra em <Countdown />
-      </div>
-
       {/* STICKY CTA MOBILE */}
       <AnimatePresence>
         {showStickyCTA && (
@@ -104,7 +99,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
             className="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-[10px] font-black tracking-widest text-orange-500 mb-8 uppercase"
           >
             <span className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-            Vagas Limitadas para o Ciclo de Elite
+            Preparatório com Inteligência Artificial
           </motion.div>
 
           <motion.h1 
@@ -135,20 +130,6 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
               <BulletItem text="Questões no estilo da banca" />
               <BulletItem text="Correção automática de redação com IA" />
               <BulletItem text="Plano de estudo personalizado" />
-            </div>
-
-            <div className="flex items-center gap-4 bg-green-500/10 border border-green-500/20 px-6 py-3 rounded-2xl">
-               <div className="flex -space-x-3">
-                  {[1,2,3,4].map(i => (
-                    <div key={i} className="w-8 h-8 rounded-full border-2 border-slate-950 bg-slate-800 flex items-center justify-center text-xs overflow-hidden">
-                       <img src={`https://picsum.photos/seed/user${i}/40/40`} alt="user" referrerPolicy="no-referrer" />
-                    </div>
-                  ))}
-               </div>
-               <div className="text-left">
-                  <p className="text-[10px] font-black text-green-500 uppercase tracking-widest leading-none mb-1">Elite em Ação</p>
-                  <p className="text-xs text-slate-400 font-bold tracking-tight">+1.240 alunos estudando agora</p>
-               </div>
             </div>
 
             <button 
@@ -193,7 +174,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
             <FeatureCard 
               icon={<BookOpen className="w-8 h-8 text-orange-500" />}
               title="Questões direcionadas"
-              description="Treine com milhares de questões focadas no que realmente cai na prova."
+              description="Treine com questões inéditas e focadas no que realmente cai na prova."
             />
             <FeatureCard 
               icon={<Zap className="w-8 h-8 text-orange-500" />}
@@ -443,51 +424,6 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
         </div>
       </section>
 
-      {/* 5. PROVA SOCIAL */}
-      <section className="py-32 px-6 bg-slate-950">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <div className="flex justify-center gap-1 mb-4">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-6 h-6 fill-orange-500 text-orange-500" />)}
-            </div>
-            <h2 className="text-4xl md:text-6xl font-black">Quem usou, aprovou</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Testimonial 
-              name="Lucas M."
-              text="Eu estudava e não saía do lugar. Depois do app, finalmente entendi onde eu errava e parei de perder tempo."
-              role="Candidato PM-SP"
-            />
-            <Testimonial 
-              name="Amanda R."
-              text="A correção da redação mudou completamente meu nível. Ganhei 15 pontos na última prova graças ao feedback da IA."
-              role="Candidata PC-SP"
-            />
-            <Testimonial 
-              name="Tiago S."
-              text="Parece que agora eu tenho um caminho claro pra passar. O plano de estudos me ajudou a focar no que importa."
-              role="Aprovado GCM"
-            />
-            <Testimonial 
-              name="Fernanda L."
-              text="Fazer simulados técnicos toda semana me deu a confiança que faltava pro dia da prova."
-              role="Candidata PM-MG"
-            />
-            <Testimonial 
-              name="Ricardo J."
-              text="A plataforma é intuitiva e a IA realmente entende seu perfil. Melhor investimento da minha vida."
-              role="Candidato PRF"
-            />
-            <Testimonial 
-              name="Beatriz P."
-              text="Nunca imaginei que o Vade Mecum pudesse ser tão fácil de consultar. Tudo na palma da mão."
-              role="Candidata PC-RJ"
-            />
-          </div>
-        </div>
-      </section>
-
       {/* 6. COMO FUNCIONA */}
       <section className="py-32 px-6 bg-orange-600/5">
         <div className="max-w-5xl mx-auto">
@@ -579,7 +515,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
             {/* PLANO ANUAL */}
             <div className="bg-slate-900 border-2 border-orange-600 rounded-[4rem] p-12 flex flex-col justify-between relative shadow-[0_0_80px_-20px_rgba(234,88,12,0.3)] hover:scale-[1.02] transition-all">
               <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-orange-600 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest shadow-xl">
-                MAIS ESCOLHIDO & ECONÔMICO
+                PLANO ANUAL
               </div>
               
               <div>
@@ -590,7 +526,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
                    <span className="text-xl font-bold text-slate-500 mt-4">12x</span>
                    <span className="text-7xl font-black tracking-tighter text-white">24,75</span>
                 </div>
-                <p className="text-slate-500 text-xs font-bold mb-10 uppercase tracking-widest">Ou R$ 297,00 à vista (Economize 50%)</p>
+                <p className="text-slate-500 text-xs font-bold mb-10 uppercase tracking-widest">Ou R$ 297,00 à vista</p>
 
                 <div className="space-y-4 mb-10">
                   <CheckItem text="Questões ilimitadas com correção" />
@@ -623,7 +559,7 @@ export const LandingPage: React.FC<LandingProps> = ({ onStart, onLogin }) => {
                 <Clock className="w-4 h-4 text-green-500" /> Acesso Imediato
              </div>
              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-                <Award className="w-4 h-4 text-green-500" /> Certificado de Excelência
+                <Award className="w-4 h-4 text-green-500" /> Treinamento Direcionado
              </div>
           </div>
         </div>
@@ -743,30 +679,6 @@ const CheckItem = ({ text }: { text: string }) => (
   </li>
 );
 
-const Testimonial = ({ name, text, role }: any) => (
-  <div className="bg-slate-900/40 p-10 rounded-[2.5rem] border border-white/5 hover:border-orange-500/20 transition-all flex flex-col justify-between group">
-    <div>
-      <div className="flex justify-between items-start mb-6">
-        <div className="flex gap-1">
-          {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-orange-500 text-orange-500" />)}
-        </div>
-        <div className="flex items-center gap-1 bg-green-600/10 px-2 py-0.5 rounded-full border border-green-500/20">
-           <ShieldCheck className="w-3 h-3 text-green-500" />
-           <span className="text-[8px] font-black text-green-500 uppercase tracking-widest">Verificado</span>
-        </div>
-      </div>
-      <p className="text-slate-300 italic text-lg leading-relaxed mb-8 group-hover:text-white transition-colors">"{text}"</p>
-    </div>
-    <div className="flex items-center gap-4 border-t border-white/5 pt-6 mt-4">
-      <div className="w-12 h-12 rounded-2xl bg-slate-800 flex items-center justify-center text-xl font-bold shadow-xl border border-white/5">👮‍♂️</div>
-      <div>
-        <p className="font-black text-white text-sm">{name}</p>
-        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{role}</p>
-      </div>
-    </div>
-  </div>
-);
-
 const Step = ({ number, text }: any) => (
   <div className="flex items-center gap-6 md:gap-10 p-4 md:p-8 rounded-3xl bg-slate-950 border border-white/5 hover:bg-slate-900 transition-all group">
     <div className="w-16 h-16 md:w-20 md:h-20 shrink-0 rounded-2xl bg-orange-600 flex items-center justify-center text-3xl md:text-4xl font-black italic shadow-2xl group-hover:scale-110 transition-transform">
@@ -798,24 +710,3 @@ const FAQItem = ({ question, answer }: any) => {
    );
 };
 
-const Countdown = () => {
-  const [time, setTime] = useState({ hours: 0, minutes: 47, seconds: 12 });
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTime(prev => {
-        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
-        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
-        if (prev.hours > 0) return { hours: prev.hours - 1, minutes: 59, seconds: 59 };
-        return prev;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <span className="font-mono text-white ml-1">
-      {String(time.hours).padStart(2, '0')}:{String(time.minutes).padStart(2, '0')}:{String(time.seconds).padStart(2, '0')}
-    </span>
-  );
-};

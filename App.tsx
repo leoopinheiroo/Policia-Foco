@@ -256,7 +256,7 @@ const App: React.FC = () => {
                     DOMINE O <span className="text-yellow-500">EDITAL</span>.
                   </h1>
                   <p className="text-slate-400 text-xl leading-relaxed mb-14 max-w-2xl font-light">
-                    Bem-vindo, Operador. Todas as 24 disciplinas obrigatórias estão prontas para o seu treinamento infinito.
+                    Bem-vindo, Operador. Todas as {SUBJECTS.length} disciplinas estão prontas para o seu treinamento.
                   </p>
                   <button 
                       onClick={() => setCurrentView('SUBJECTS')}
@@ -295,7 +295,7 @@ const App: React.FC = () => {
                     onClick={() => setCurrentView('SUBJECTS')}
                     className="text-[10px] font-black text-slate-400 hover:text-slate-900 uppercase tracking-[0.4em] border-b-2 border-slate-200 pb-2 transition-all"
                  >
-                    Ver Todas as 24 Matérias
+                    Ver Todas as {SUBJECTS.length} Matérias
                  </button>
               </div>
             </section>

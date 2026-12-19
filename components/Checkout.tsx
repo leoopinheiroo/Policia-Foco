@@ -117,7 +117,7 @@ export const Checkout: React.FC<CheckoutProps> = ({ initialPlan, onPaymentComple
                 <div className="flex justify-between items-center mb-6 pb-6 border-b border-slate-100">
                    <div>
                       <p className="font-black text-slate-900">{currentPlanInfo.name}</p>
-                      <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">Acesso Full + IA Ilimitada</p>
+                      <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">Acesso à Plataforma</p>
                    </div>
                    <p className="font-black">R$ {currentPlanInfo.price.toFixed(2).replace('.', ',')}</p>
                 </div>
@@ -126,10 +126,6 @@ export const Checkout: React.FC<CheckoutProps> = ({ initialPlan, onPaymentComple
                    <div className="flex justify-between text-sm text-slate-500 font-medium">
                       <span>Subtotal</span>
                       <span>R$ {planInfo[selectedPlan].price.toFixed(2).replace('.', ',')}</span>
-                   </div>
-                   <div className="flex justify-between text-sm text-green-600 font-bold">
-                      <span>Desconto de Lançamento</span>
-                      <span>- R$ 0,00</span>
                    </div>
                    <div className="flex justify-between text-xl font-black pt-4 border-t border-slate-100">
                       <span>Total</span>
@@ -179,7 +175,6 @@ export const Checkout: React.FC<CheckoutProps> = ({ initialPlan, onPaymentComple
                         ${selectedPlan === 'ANNUAL' ? 'border-slate-950 bg-slate-950 text-white shadow-xl' : 'border-slate-100 bg-white text-slate-500 hover:border-slate-200'}
                       `}
                    >
-                      <div className="absolute top-0 right-0 bg-yellow-500 text-slate-950 px-3 py-1 text-[8px] font-black uppercase">Economize 40%</div>
                       <span className="text-[10px] font-black uppercase tracking-widest mb-2 opacity-60">Anual</span>
                       <span className="text-2xl font-black mb-1">Elite</span>
                       <span className="font-bold">R$ 297,00 /ano</span>

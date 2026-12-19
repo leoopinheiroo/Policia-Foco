@@ -83,18 +83,19 @@ export const Dashboard: React.FC = () => {
       };
     }).filter(s => s.total > 0 || s.category === 'BASICAS');
 
-    // Evolução Semanal (últimos 7 dias)
-    const last7Days = [...Array(7)].map((_, i) => {
+    // Evolução Semanal real (últimos 7 dias)
+    const evolution = [...Array(7)].map((_, i) => {
       const d = new Date();
       d.setDate(d.getDate() - (6 - i));
-      return d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
-    });
-
-    const evolution = last7Days.map((day, i) => {
-      // Usar uma lógica baseada no total de questões para não ser totalmente aleatório
-      const basePerformance = stats.accuracy > 0 ? stats.accuracy : 70;
-      const variance = Math.sin(i) * 5; // Pequena variação determinística
-      return { day, acerto: Math.round(Math.max(0, Math.min(100, basePerformance + variance))) };
+      const dayKey = d.toISOString().split('T')[0];
+      const dayLabel = d.toLocaleDateString('pt-BR', { weekday: 'short' }).replace('.', '');
+      const dayQuestions = questions.filter((q: any) => {
+        if (!q.timestamp) return false;
+        return new Date(q.timestamp).toISOString().split('T')[0] === dayKey;
+      });
+      const dayCorrect = dayQuestions.filter((q: any) => q.correct ?? q.isCorrect).length;
+      const acerto = dayQuestions.length > 0 ? Math.round((dayCorrect / dayQuestions.length) * 100) : 0;
+      return { day: dayLabel, acerto };
     });
 
     return { total, correct, accuracy, mastery, evolution, totalHours, streak };
@@ -117,7 +118,7 @@ export const Dashboard: React.FC = () => {
         <MetricCard 
           label="Questões Resolvidas" 
           value={stats.total.toLocaleString()} 
-          trend="+12%" 
+          trend={stats.total > 0 ? "Registradas" : "Iniciando"} 
           trendPositive={true} 
           icon="🎯"
         />
@@ -155,24 +156,30 @@ export const Dashboard: React.FC = () => {
             </div>
           </div>
           <div className="h-72 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={stats.evolution}>
-                <defs>
-                  <linearGradient id="colorAcerto" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#eab308" stopOpacity={0.3}/>
-                    <stop offset="95%" stopColor="#eab308" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10, fontWeight: 700}} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} />
-                <Tooltip 
-                  contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}
-                  itemStyle={{ fontWeight: 800, fontSize: '12px' }}
-                />
-                <Area type="monotone" dataKey="acerto" stroke="#eab308" strokeWidth={4} fillOpacity={1} fill="url(#colorAcerto)" />
-              </AreaChart>
-            </ResponsiveContainer>
+            {stats.total > 0 ? (
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={stats.evolution}>
+                  <defs>
+                    <linearGradient id="colorAcerto" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#eab308" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="#eab308" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                  <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10, fontWeight: 700}} dy={10} />
+                  <YAxis domain={[0, 100]} axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 10}} />
+                  <Tooltip 
+                    contentStyle={{ borderRadius: '16px', border: 'none', boxShadow: '0 20px 25px -5px rgb(0 0 0 / 0.1)' }}
+                    itemStyle={{ fontWeight: 800, fontSize: '12px' }}
+                  />
+                  <Area type="monotone" dataKey="acerto" stroke="#eab308" strokeWidth={4} fillOpacity={1} fill="url(#colorAcerto)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="h-full flex items-center justify-center text-center bg-slate-50 rounded-3xl border border-dashed border-slate-200 p-8">
+                <p className="text-slate-500 text-sm font-medium">Resolva questões para visualizar sua evolução real nos últimos 7 dias.</p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -198,7 +205,11 @@ export const Dashboard: React.FC = () => {
               ))
             ) : (
               <div className="text-center py-10">
-                <p className="text-green-400 font-bold">Excelente! Nenhuma matéria abaixo da meta de 60%.</p>
+                <p className={`${stats.total > 0 ? 'text-green-400' : 'text-slate-400'} font-bold`}>
+                  {stats.total > 0
+                    ? 'Excelente! Nenhuma matéria abaixo da meta de 60%.'
+                    : 'Resolva questões para identificar suas matérias com desempenho crítico.'}
+                </p>
               </div>
             )}
           </div>

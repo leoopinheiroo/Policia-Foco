@@ -91,7 +91,7 @@ export const Dossier: React.FC<DossierProps> = ({ userHistory, onReviewQuestion 
                     <ShieldAlert className="w-3 h-3 text-orange-500" /> Alerta de Pegadinha
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed italic">
-                    "Este item costuma confundir o candidato na distinção entre dolo eventual e culpa consciente."
+                    Item salvo para revisão estratégica de {q.assunto || q.materia}.
                   </p>
                 </div>
               </div>
